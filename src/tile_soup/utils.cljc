@@ -23,7 +23,7 @@
     :else
     (let [s (str/trim s)]
       #?(:clj (try
-                (Long/parseLong s)
+                (Long/decode s)
                 (catch Exception _ ::s/invalid))
          :cljs (let [n (js/parseInt s)]
                  (if (js/isNaN n)
